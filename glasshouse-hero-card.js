@@ -7,7 +7,7 @@
 (() => {
   'use strict';
 
-  const CARD_VERSION = '1.6.0';
+  const CARD_VERSION = '1.6.1';
   const TAG = 'glasshouse-hero-card';
   const HOLD_MS = 500;
   const CLOCK_MS = 30 * 1000;
@@ -328,7 +328,7 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
 .hr ha-icon { --mdc-icon-size: 22px; color: var(--c); }
 .hr .hv { font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .hr .hp { font-size: 13px; font-weight: 600; color: var(--gh-water, #4dabf7); font-variant-numeric: tabular-nums; }
-.hr .hp.none { color: var(--gh-text-3); }
+.hr .hp.none, .hr .hp.zero { color: var(--gh-text-3); }
 .fc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: auto; }
 .size-narrow .fc { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 .fc > div {
@@ -1056,7 +1056,7 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
         const [fi, , fcol] = weatherInfo(f.condition);
         const pp = f.precipitation_probability != null ? Math.round(f.precipitation_probability) : null;
         return `<div style="--c:var(${fcol})"><span class="ht">${i === 0 ? 'Now' : esc(fmt(new Date(f.datetime)))}</span><ha-icon icon="${fi}"></ha-icon>
-          <span class="hv">${this._temp(f.temperature)}°</span><span class="hp${pp ? '' : ' none'}">${pp ? `${pp}%` : '·'}</span></div>`;
+          <span class="hv">${this._temp(f.temperature)}°</span><span class="hp${pp == null ? ' none' : pp === 0 ? ' zero' : ''}">${pp == null ? '·' : `${pp}%`}</span></div>`;
       }).join('')}</div>`;
     }
 
