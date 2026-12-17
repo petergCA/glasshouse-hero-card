@@ -7,7 +7,7 @@
 (() => {
   'use strict';
 
-  const CARD_VERSION = '1.5.1';
+  const CARD_VERSION = '1.5.2';
   const TAG = 'glasshouse-hero-card';
   const HOLD_MS = 500;
   const CLOCK_MS = 30 * 1000;
@@ -347,7 +347,7 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
 
 /* ---------- people + security */
 .right { display: flex; flex-direction: column; justify-content: space-between; gap: 0; min-width: 0; padding: 12px 14px; }
-.people { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 30px; padding-bottom: 12px; border-bottom: 1px solid var(--gh-border); align-items: flex-start; }
+.people { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 56px; padding-bottom: 12px; border-bottom: 1px solid var(--gh-border); align-items: flex-start; }
 .person {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   width: 100px; min-height: 44px; padding: 4px 2px; border-radius: 14px;
