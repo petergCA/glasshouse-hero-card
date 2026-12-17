@@ -7,7 +7,7 @@
 (() => {
   'use strict';
 
-  const CARD_VERSION = '1.5.0';
+  const CARD_VERSION = '1.5.1';
   const TAG = 'glasshouse-hero-card';
   const HOLD_MS = 500;
   const CLOCK_MS = 30 * 1000;
@@ -347,10 +347,10 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
 
 /* ---------- people + security */
 .right { display: flex; flex-direction: column; justify-content: space-between; gap: 0; min-width: 0; padding: 12px 14px; }
-.people { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding-bottom: 12px; border-bottom: 1px solid var(--gh-border); align-items: flex-start; }
+.people { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 30px; padding-bottom: 12px; border-bottom: 1px solid var(--gh-border); align-items: flex-start; }
 .person {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  width: 88px; min-height: 44px; padding: 4px 2px; border-radius: 14px;
+  width: 100px; min-height: 44px; padding: 4px 2px; border-radius: 14px;
   transition: background 160ms ease;
 }
 .person:hover { background: var(--gh-surface); }
@@ -374,7 +374,7 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
 .person .pstate { font-size: 13px; color: var(--gh-text-2); max-width: 100%; text-align: center; margin-top: -4px; }
 .person.home .pstate { color: var(--c); }
 /* optional per-person extras under the status: sleep score + phone battery */
-.pmeta { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 8px; margin-top: -2px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pmeta { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin-top: 4px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pm { display: inline-flex; align-items: center; gap: 2px; color: var(--c, var(--gh-text-2)); white-space: nowrap; }
 .pm ha-icon { --mdc-icon-size: 14px; width: 14px; height: 14px; display: inline-flex; }
 
