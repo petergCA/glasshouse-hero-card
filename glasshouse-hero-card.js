@@ -7,7 +7,7 @@
 (() => {
   'use strict';
 
-  const CARD_VERSION = '1.5.5';
+  const CARD_VERSION = '1.6.0';
   const TAG = 'glasshouse-hero-card';
   const HOLD_MS = 500;
   const CLOCK_MS = 30 * 1000;
@@ -347,10 +347,11 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
 
 /* ---------- people + security */
 .right { display: flex; flex-direction: column; justify-content: space-between; gap: 0; min-width: 0; padding: 12px 14px; }
-.people { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 40px; padding-bottom: 12px; border-bottom: 1px solid var(--gh-border); align-items: flex-start; }
+/* people: two equal columns (one when there's a single person), each person centred in its column */
+.people { display: grid; grid-template-columns: repeat(var(--pcols, 2), minmax(0, 1fr)); justify-items: center; gap: 10px 12px; padding-bottom: 12px; border-bottom: 1px solid var(--gh-border); align-items: flex-start; }
 .person {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  min-width: 110px; max-width: 160px; min-height: 44px; padding: 4px 2px; border-radius: 14px;
+  width: 100%; min-width: 0; min-height: 44px; padding: 4px 2px; border-radius: 14px;
   transition: background 160ms ease;
 }
 .person:hover { background: var(--gh-surface); }
@@ -499,7 +500,6 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
 
 .size-narrow .hero { font-size: 34px; }
 .size-narrow .right { padding: 12px; }
-.size-narrow .person { min-width: 100px; }
 
 /* ---------- tight columns (three-column layout on a small or zoomed screen): fit the text instead of cutting it off */
 .left, .weather-panel, .right { container-type: inline-size; }
@@ -1175,7 +1175,7 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
       const c = this._config;
       if (!c.people.length) return '';
       const h = this._hass;
-      return `<div class="people" role="group" aria-label="People">${c.people
+      return `<div class="people" style="--pcols:${Math.min(2, c.people.length)}" role="group" aria-label="People">${c.people
         .map((p, i) => {
           const st = h.states[p.entity];
           const name = nameOf(h, p.entity, p.name);
