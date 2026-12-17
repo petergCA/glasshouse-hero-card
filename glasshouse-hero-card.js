@@ -7,7 +7,7 @@
 (() => {
   'use strict';
 
-  const CARD_VERSION = '1.5.4';
+  const CARD_VERSION = '1.5.5';
   const TAG = 'glasshouse-hero-card';
   const HOLD_MS = 500;
   const CLOCK_MS = 30 * 1000;
@@ -350,7 +350,7 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
 .people { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 40px; padding-bottom: 12px; border-bottom: 1px solid var(--gh-border); align-items: flex-start; }
 .person {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  width: 110px; min-height: 44px; padding: 4px 2px; border-radius: 14px;
+  min-width: 110px; max-width: 160px; min-height: 44px; padding: 4px 2px; border-radius: 14px;
   transition: background 160ms ease;
 }
 .person:hover { background: var(--gh-surface); }
@@ -374,7 +374,7 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
 .person .pstate { font-size: 15px; color: var(--gh-text-2); max-width: 100%; text-align: center; margin-top: -4px; }
 .person.home .pstate { color: var(--c); }
 /* optional per-person extras under the status: sleep score + phone battery */
-.pmeta { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin-top: 4px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pmeta { display: flex; flex-wrap: nowrap; justify-content: center; gap: 2px 14px; margin-top: 4px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pm { display: inline-flex; align-items: center; gap: 2px; color: var(--c, var(--gh-text-2)); white-space: nowrap; }
 .pm ha-icon { --mdc-icon-size: 16px; width: 16px; height: 16px; display: inline-flex; }
 
@@ -499,7 +499,7 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
 
 .size-narrow .hero { font-size: 34px; }
 .size-narrow .right { padding: 12px; }
-.size-narrow .person { width: 100px; }
+.size-narrow .person { min-width: 100px; }
 
 /* ---------- tight columns (three-column layout on a small or zoomed screen): fit the text instead of cutting it off */
 .left, .weather-panel, .right { container-type: inline-size; }
