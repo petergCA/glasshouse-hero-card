@@ -7,7 +7,7 @@
 (() => {
   'use strict';
 
-  const CARD_VERSION = '1.4.1';
+  const CARD_VERSION = '1.5.0';
   const TAG = 'glasshouse-hero-card';
   const HOLD_MS = 500;
   const CLOCK_MS = 30 * 1000;
@@ -373,6 +373,10 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
 .person .pname { font-size: 15px; font-weight: 600; max-width: 100%; text-align: center; margin-top: 2px; }
 .person .pstate { font-size: 13px; color: var(--gh-text-2); max-width: 100%; text-align: center; margin-top: -4px; }
 .person.home .pstate { color: var(--c); }
+/* optional per-person extras under the status: sleep score + phone battery */
+.pmeta { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 8px; margin-top: -2px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pm { display: inline-flex; align-items: center; gap: 2px; color: var(--c, var(--gh-text-2)); white-space: nowrap; }
+.pm ha-icon { --mdc-icon-size: 14px; width: 14px; height: 14px; display: inline-flex; }
 
 .sec { display: flex; flex-direction: column; gap: 2px; padding-top: 8px; }
 .size-medium .sec { padding-top: 0; padding-left: 14px; }
@@ -572,6 +576,9 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
       c.people = (c.people || []).map((p, i) => {
         const o = typeof p === 'string' ? { entity: p } : p;
         need(o && isId(o.entity), `people[${i}] needs an entity id (person.* or device_tracker.*)`);
+        for (const k of ['sleep', 'battery', 'battery_state']) {
+          if (o[k] != null) need(isId(o[k]), `people[${i}].${k} must be an entity id`);
+        }
         return o;
       });
 
@@ -614,7 +621,7 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
       this._config = c;
       this._watched = [
         c.weather,
-        ...c.people.map((p) => p.entity),
+        ...c.people.flatMap((p) => [p.entity, p.sleep, p.battery, p.battery_state]),
         ...c.modes.map((m) => m.entity),
         c.security.alarm,
         ...c.security.locks,
@@ -1136,6 +1143,34 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
       return [humanize(st.state), '--gh-info', 'zone'];
     }
 
+    // Sleep score and phone battery under a person, coloured like the Admin dashboard:
+    // sleep <= 75 amber, else green; battery <= 30 red, <= 50 amber, else green; bolt while charging.
+    _personMeta(p) {
+      const h = this._hass;
+      const val = (id) => {
+        const st = id && h.states[id];
+        if (isUnavailable(st)) return null;
+        const n = parseFloat(st.state);
+        return Number.isFinite(n) ? n : null;
+      };
+      const out = [];
+      const sleep = val(p.sleep);
+      if (sleep != null) {
+        const col = sleep <= 75 ? '--gh-warn' : '--gh-ok';
+        out.push(`<span class="pm sleep" style="--c:var(${col})" title="Sleep score"><ha-icon icon="mdi:power-sleep"></ha-icon>${Math.round(sleep)}</span>`);
+      }
+      const batt = val(p.battery);
+      if (batt != null) {
+        const bs = p.battery_state && h.states[p.battery_state];
+        const charging = !!bs && /^(charging|full)$/i.test(String(bs.state));
+        const col = batt <= 30 ? '--gh-alert' : batt <= 50 ? '--gh-warn' : '--gh-ok';
+        const step = Math.max(10, Math.min(100, Math.round(batt / 10) * 10));
+        const icon = charging ? `mdi:battery-charging-${step}` : step === 100 ? 'mdi:battery' : `mdi:battery-${step}`;
+        out.push(`<span class="pm batt${charging ? ' charging' : ''}" style="--c:var(${col})" title="Phone battery${charging ? ', charging' : ''}"><ha-icon icon="${icon}"></ha-icon>${Math.round(batt)}%</span>`);
+      }
+      return out.length ? `<span class="pmeta">${out.join('')}</span>` : '';
+    }
+
     _renderPeople() {
       const c = this._config;
       if (!c.people.length) return '';
@@ -1158,6 +1193,7 @@ ha-icon, ha-state-icon { --mdc-icon-size: 22px; display: inline-flex; flex: none
               <span class="avatar" style="--c:var(${col})">${pic ? `<img src="${esc(pic)}" alt="" loading="lazy">` : esc(initials)}<span class="dot"></span></span>
               <span class="pname ellip">${esc(short)}</span>
               <span class="pstate ellip">${esc(stTxt)}</span>
+              ${this._personMeta(p)}
             </button>`;
         })
         .join('')}</div>`;

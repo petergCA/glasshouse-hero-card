@@ -19,7 +19,7 @@ Part of the **Glasshouse** suite: refined dark glass, dense live data, one desig
 - **Weather**: condition icon, temperature, condition text, today's high/low, humidity, wind,
   rain chance and a 5-day strip. Uses the `forecast` attribute when present, otherwise subscribes
   to the modern `weather/subscribe_forecast` API automatically.
-- **People**: avatars (`entity_picture`, or initials) with a home / away / zone ring.
+- **People**: avatars (`entity_picture`, or initials) with a home / away / zone ring, plus an optional sleep score and phone battery under each name.
 - **Security row**: alarm state (disarmed neutral, armed green, arming amber, triggered red with
   pulse), locks ("All locked" / "Back door unlocked") and openings ("All closed" /
   "2 open: Garage, Back door"). Openings turn red if the alarm is armed. Tap opens the first
@@ -58,7 +58,7 @@ from your config.
 | `title` | string | Replaces the time-of-day greeting. |
 | `weather` | entity | A `weather.*` entity. |
 | `hourly` | boolean | Show the next 6 hours (time, icon, temperature, rain chance) when the weather entity supports hourly forecasts. Default `true`. |
-| `people` | list | `person.*` / `device_tracker.*` ids, or `{entity, name}` objects. |
+| `people` | list | `person.*` / `device_tracker.*` ids, or `{entity, name, sleep, battery, battery_state}` objects. `sleep`: a score sensor (75 or less shows amber). `battery`: a battery % sensor (30 or less red, 50 or less amber). `battery_state`: shows the charging icon while it reads Charging or Full. Unavailable values are left out. |
 | `modes` | list | Mode chips (see below). |
 | `mode_columns` | number | Lay the mode chips out as an even grid with this many columns (e.g. `3` → 3×2 for six modes). Default: chips wrap freely. |
 | `security` | map | `alarm`, `locks`, `openings` (see below). |
